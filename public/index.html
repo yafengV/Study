@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo 管理系统</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 头部 -->
+    <header class="header">
+      <h1>📝 Todo 管理系统</h1>
+      <p class="subtitle">高效管理你的待办事项</p>
+    </header>
+
+    <!-- 添加 Todo 表单 -->
+    <div class="add-todo-section">
+      <h2>✨ 添加新任务</h2>
+      <form id="addTodoForm">
+        <div class="form-group">
+          <input 
+            type="text" 
+            id="todoTitle" 
+            placeholder="输入任务标题（必填）" 
+            required
+            maxlength="100"
+          >
+        </div>
+        <div class="form-group">
+          <textarea 
+            id="todoDescription" 
+            placeholder="输入任务描述（可选）"
+            rows="3"
+            maxlength="500"
+          ></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <span>➕</span> 添加任务
+        </button>
+      </form>
+    </div>
+
+    <!-- 筛选和统计 -->
+    <div class="filter-section">
+      <div class="stats">
+        <span class="stat-item">总计: <strong id="totalCount">0</strong></span>
+        <span class="stat-item">待完成: <strong id="activeCount">0</strong></span>
+        <span class="stat-item">已完成: <strong id="completedCount">0</strong></span>
+      </div>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="active">待完成</button>
+        <button class="filter-btn" data-filter="completed">已完成</button>
+      </div>
+    </div>
+
+    <!-- Todo 列表 -->
+    <div class="todo-list-section">
+      <h2>📋 任务列表</h2>
+      <div id="todoList" class="todo-list">
+        <!-- Todo 项目将通过 JavaScript 动态加载 -->
+        <div class="empty-state" id="emptyState">
+          <p>🎉 暂无任务，添加一个开始吧！</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 编辑模态框 -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>✏️ 编辑任务</h2>
+        <button class="close-btn" id="closeModal">&times;</button>
+      </div>
+      <form id="editTodoForm">
+        <input type="hidden" id="editTodoId">
+        <div class="form-group">
+          <label for="editTodoTitle">任务标题</label>
+          <input 
+            type="text" 
+            id="editTodoTitle" 
+            required
+            maxlength="100"
+          >
+        </div>
+        <div class="form-group">
+          <label for="editTodoDescription">任务描述</label>
+          <textarea 
+            id="editTodoDescription" 
+            rows="4"
+            maxlength="500"
+          ></textarea>
+        </div>
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" id="editTodoCompleted">
+            <span>标记为已完成</span>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelEdit">取消</button>
+          <button type="submit" class="btn btn-primary">保存修改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
